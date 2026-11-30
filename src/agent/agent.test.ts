@@ -60,6 +60,16 @@ describe("tools", () => {
     expect(run.paths.every((p) => p.names.length >= 2)).toBe(true);
   });
 
+  it("why-can't includes the circle on the way and its way out, in one call", () => {
+    const run = runTool(graph, "lena", "t5", "whyCant", { stepId: "reta" });
+    const data = JSON.parse(run.result);
+    expect(data.missing.length).toBeGreaterThan(0);
+    expect(data.circlesOnTheWay[0].basis).toBe("official rules");
+    expect(data.circlesOnTheWay[0].waysOut.map((w: { id: string }) => w.id)).toContain("nie_number");
+    expect(run.cypher).toContain("REQUIRES*2..8");
+    expect(new Set(run.sources.map((s) => s.url)).size).toBe(run.sources.length);
+  });
+
   it("says so when there is nothing to report, instead of an empty answer", () => {
     const run = runTool(graph, "lena", "t3", "whatIf", { stepId: "reta" });
     expect(JSON.parse(run.result).note).toMatch(/Nothing else/);

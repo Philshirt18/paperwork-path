@@ -191,7 +191,7 @@ function AnswerCard(props: Props & { title: string; lead: string; run: Run; grap
 
       {run.status === "done" && run.result.status === "answered" && (
         <div className="mt-3">
-          <p className="whitespace-pre-line text-[15px] leading-relaxed">{run.result.text}</p>
+          <p className="whitespace-pre-line text-[15px] leading-relaxed"><PlainText text={run.result.text} /></p>
           {run.result.note === "cut_off" && <p className="mt-2 text-xs text-terracotta">The answer was cut off because it ran too long.</p>}
           {graphMode && toolRuns.length === 0 && (
             <p className="mt-3 text-xs text-terracotta">No graph query was run for this answer, so nothing in it comes from the graph.</p>
@@ -289,4 +289,13 @@ function VideoLine({ prefix }: { prefix: string }) {
   ) : (
     <p className="mt-2 text-sm text-ink-soft">{prefix} It is linked from the project README.</p>
   );
+}
+
+/**
+ * The prompt asks for plain text, but small models still write **bold** now and
+ * then. Show it as bold instead of raw asterisks (same on both sides, so the
+ * comparison stays fair). Everything else is shown exactly as written.
+ */
+export function PlainText({ text }: { text: string }) {
+  return <>{text.split(/\*\*([^*]+)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</>;
 }

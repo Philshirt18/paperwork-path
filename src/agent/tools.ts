@@ -143,12 +143,35 @@ export function runTool(graph: Graph, userId: string, id: string, name: string, 
       }
       case "whyCant": {
         const a = whyCant(graph, userId, input.stepId);
-        answer = a;
-        paths = a.data.missing.map((m) => pathOf(m.chain));
+        // A missing step may sit in a circle (A needs B, B needs A). Then the
+        // chain alone looks hopeless, so add the circle and its documented way
+        // out here, instead of hoping the model also calls findCircles.
+        const onTheWay = new Set(a.data.missing.flatMap((m) => [m.id, ...m.chain.flatMap((l) => [l.from, l.to])]));
+        const c = findCircles(graph, userId);
+        const circles = c.data.filter((x) => x.affectsYou && !x.escaped && x.stations.some((s) => onTheWay.has(s.id)));
+        const seen = new Set<string>();
+        answer = {
+          data: a.data,
+          explain: {
+            ...a.explain,
+            cypher: circles.length ? `${a.explain.cypher.trim()}\n\n// Circles on the way (findCircles)\n${c.explain.cypher.trim()}` : a.explain.cypher,
+            sources: [...a.explain.sources, ...(circles.length ? c.explain.sources : [])].filter((s) => !seen.has(s.url) && seen.add(s.url)),
+          },
+        };
+        paths = [...a.data.missing.map((m) => pathOf(m.chain)), ...circles.map((x) => pathOf([...x.links]))];
         data = {
           step: step(a.data.goal),
           alreadyDone: a.data.done,
           missing: a.data.missing.map((m) => ({ ...step(m), canStartNow: m.open, chain: m.chain.map(link) })),
+          ...(circles.length
+            ? {
+                circlesOnTheWay: circles.map((x) => ({
+                  loop: x.links.map(link),
+                  basis: x.allOfficial ? "official rules" : "includes common practice",
+                  waysOut: x.wayOuts.map((w) => ({ ...step(w), how: w.how, done: w.done })),
+                })),
+              }
+            : {}),
           ...(a.data.missing.length === 0 && !a.data.done ? { note: "Every requirement is met: this step can be started now." } : {}),
         };
         break;

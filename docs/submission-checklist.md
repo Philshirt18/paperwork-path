@@ -13,7 +13,7 @@ Ticked items are done in the repository. Unticked items need you.
       (check: `git log -p | grep -i "sk-ant"` prints nothing)
 - [x] No real personal data; Lena is labelled fictional in the app and docs
 - [x] Disclaimer in the app: "Simplified guide, not legal advice. Rules vary by province, check the linked source."
-- [x] Tests: `npm test` (42), `npm run test:e2e` (6)
+- [x] Tests: `npm test` (43), `npm run test:e2e` (6)
 - [ ] Optional: put your name in [LICENSE](../LICENSE) instead of "Paperwork Path contributors"
 - [x] Create the GitHub repository and push (private for now; make it public before submitting:
   `gh repo edit Philshirt18/paperwork-path --visibility public --accept-visibility-change-consequences`)
@@ -26,9 +26,9 @@ Ticked items are done in the repository. Unticked items need you.
 ## Deploy
 
 - [x] Deployed on Vercel: https://paperwork-path.vercel.app (connected to GitHub; every push to `main` redeploys)
-- [x] `AGENT_DAILY_BUDGET_USD=2` and `AGENT_CALLS_PER_IP=40` set in Vercel (production)
-- [ ] Add `ANTHROPIC_API_KEY` in Vercel, then redeploy
-- [ ] Set a monthly spend limit on that API key in the Anthropic Console (the real hard cap)
+- [x] `AGENT_DAILY_BUDGET_USD=0.5` and `AGENT_CALLS_PER_IP=40` set in Vercel (production)
+- [x] Add `ANTHROPIC_API_KEY` in Vercel, then redeploy
+- [x] Set a monthly spend limit on that API key in the Anthropic Console (the real hard cap)
 - [x] Smoke test passes against the live site (`BASE_URL=https://paperwork-path.vercel.app npm run test:e2e`, 6/6)
 - [ ] Open the live site on your own phone and laptop; try the assistant compare once the key is set
 - [ ] Ask "How much does the NIE cost?" on the live site: the graph side should say the graph has no answer
