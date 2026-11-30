@@ -8,7 +8,7 @@ step waits for another, and shows the official way out of each one.
 Everything runs on [Relate](https://relatedb.ai), Neo4j's embedded graph
 database, inside your browser. No account, no server-side copy of your plan.
 
-**Live demo:** _link added at submission_ · **Video (2 min):** _link added at submission_
+**Live demo:** https://paperwork-path.vercel.app · **Video (2 min):** _link added at submission_
 
 ![Lena's official circle: the EU certificate needs the tax registration, which needs the NIE that comes with the certificate. The way out: the NIE number on its own.](docs/screenshot-circle.jpg)
 
